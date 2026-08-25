@@ -99,27 +99,52 @@ const HeroSection: React.FC = () => {
           </div>
         </motion.div>
 
-        {/* Right Column: Interactive 3D Transparent Quality Sphere */}
+        {/* Right Column: Interactive Food Tech Laboratory & Milk Quality Platform */}
         <motion.div
           initial={{ opacity: 0, scale: 0.9 }}
           animate={{ opacity: 1, scale: 1 }}
           transition={{ duration: 1, delay: 0.2 }}
           className="lg:col-span-5 h-[420px] sm:h-[480px] relative flex items-center justify-center"
         >
-          <div className="w-full h-full relative">
-            <CanvasContainer fallbackType="hero">
-              <HeroQualitySphere />
-            </CanvasContainer>
-
-            {/* Floating Quality Indicator Cards around 3D Sphere */}
-            <div className="absolute top-4 right-2 p-2.5 rounded-xl bg-black/60 border border-cyan-500/30 backdrop-blur-md text-[10px] font-mono text-cyan-300 flex items-center space-x-2 pointer-events-none animate-float">
-              <Sparkles className="w-3.5 h-3.5 text-cyan-400" />
-              <span>Optek-17 Milk Analyzer</span>
+          <div className="w-full h-full relative rounded-3xl overflow-hidden border border-cyan-500/40 bg-gradient-to-b from-[#0a1024] to-[#040711] p-3 shadow-2xl group">
+            {/* Background High-Tech Food Testing Lab Image */}
+            <div className="absolute inset-0 z-0">
+              <img
+                src="/images/project-milk-lab.png"
+                alt="Food Technology Milk Quality Testing Station"
+                className="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-700 opacity-80"
+              />
+              <div className="absolute inset-0 bg-gradient-to-t from-[#040711] via-black/40 to-transparent" />
             </div>
 
-            <div className="absolute bottom-6 left-2 p-2.5 rounded-xl bg-black/60 border border-amber-500/30 backdrop-blur-md text-[10px] font-mono text-amber-300 flex items-center space-x-2 pointer-events-none">
-              <Database className="w-3.5 h-3.5 text-amber-400" />
-              <span>HACCP & FSSAI Standards</span>
+            {/* Overlaid 3D Canvas Sphere inside Laboratory HUD Frame */}
+            <div className="absolute inset-0 z-10 opacity-70 pointer-events-none">
+              <CanvasContainer fallbackType="hero">
+                <HeroQualitySphere />
+              </CanvasContainer>
+            </div>
+
+            {/* Top HUD Equipment Status Badge */}
+            <div className="relative z-20 flex items-center justify-between p-3 bg-black/75 rounded-2xl border border-cyan-500/30 backdrop-blur-md">
+              <div className="flex items-center space-x-2 text-xs font-mono text-cyan-300 font-bold">
+                <Sparkles className="w-4 h-4 text-cyan-400 animate-pulse" />
+                <span>FOOD TECH TESTING SUITE</span>
+              </div>
+              <span className="text-[10px] font-mono text-emerald-400 bg-emerald-950/80 border border-emerald-500/30 px-2 py-0.5 rounded font-semibold">
+                OPTEK-17 ONLINE
+              </span>
+            </div>
+
+            {/* Bottom HUD Metrics Bar */}
+            <div className="relative z-20 grid grid-cols-2 gap-2 mt-auto text-[10px] font-mono">
+              <div className="p-2.5 rounded-xl bg-black/80 border border-cyan-500/30 backdrop-blur-md text-cyan-300">
+                <div className="text-gray-400 text-[9px]">FAT & SNF TESTING</div>
+                <div className="font-bold text-white">Gerber & NDDB Kit</div>
+              </div>
+              <div className="p-2.5 rounded-xl bg-black/80 border border-amber-500/30 backdrop-blur-md text-amber-300">
+                <div className="text-gray-400 text-[9px]">COMPLIANCE</div>
+                <div className="font-bold text-amber-400">FSSAI & HACCP Logged</div>
+              </div>
             </div>
           </div>
         </motion.div>
