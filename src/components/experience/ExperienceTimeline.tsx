@@ -65,6 +65,22 @@ const ExperienceTimeline: React.FC = () => {
                   </div>
                 </div>
 
+                {/* Plant Industrial Image Visual */}
+                {exp.imageUrl && (
+                  <div className="h-36 rounded-xl overflow-hidden border border-white/10 mb-4 relative group/plant bg-black/80">
+                    <img
+                      src={exp.imageUrl}
+                      alt={exp.company}
+                      className="w-full h-full object-cover object-center group-hover/plant:scale-105 transition-transform duration-500"
+                    />
+                    <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/20 to-transparent" />
+                    <div className="absolute bottom-2 left-3 text-[10px] font-mono text-cyan-300 font-semibold flex items-center space-x-1.5">
+                      <ShieldCheck className="w-3.5 h-3.5 text-cyan-400" />
+                      <span>Bikanervala Processing Line & QA Floor</span>
+                    </div>
+                  </div>
+                )}
+
                 <h3 className="text-xl font-bold text-white font-heading">{exp.title}</h3>
                 <div className="text-sm font-semibold text-cyan-400 font-mono mt-0.5">{exp.role}</div>
                 

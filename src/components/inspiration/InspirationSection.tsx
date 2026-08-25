@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { motion } from 'framer-motion';
-import { Compass, Flame, ShieldAlert, CheckCircle2, Sparkles } from 'lucide-react';
+import { Compass, Flame, ShieldAlert, CheckCircle2, Sparkles, Box, Image as ImageIcon } from 'lucide-react';
 import { inspirations } from '../../data/profile';
 import { InspirationItem } from '../../types';
 import CanvasContainer from '../3d/CanvasContainer';
@@ -10,6 +10,7 @@ import HanumanMotif3D from '../3d/HanumanMotif3D';
 
 const InspirationSection: React.FC = () => {
   const [activeTab, setActiveTab] = useState<'krishna' | 'shiva' | 'hanuman'>('krishna');
+  const [visualMode, setVisualMode] = useState<'3d' | 'art'>('3d');
 
   const activeInspiration = inspirations.find((i) => i.id === activeTab) || inspirations[0];
 
@@ -48,49 +49,88 @@ const InspirationSection: React.FC = () => {
           </p>
         </div>
 
-        {/* Avatar Selection Tabs */}
-        <div className="flex justify-center gap-3 mb-12">
-          {[
-            { id: 'krishna', label: 'KRISHNA — STRATEGY', icon: Compass, color: 'text-cyan-400 border-cyan-500/40' },
-            { id: 'shiva', label: 'SHIVA — TRANSFORMATION', icon: Flame, color: 'text-blue-400 border-blue-500/40' },
-            { id: 'hanuman', label: 'HANUMAN — EXECUTION', icon: ShieldAlert, color: 'text-amber-400 border-amber-500/40' },
-          ].map((tab) => {
-            const isSelected = activeTab === tab.id;
-            const Icon = tab.icon;
-            return (
-              <button
-                key={tab.id}
-                onClick={() => setActiveTab(tab.id as 'krishna' | 'shiva' | 'hanuman')}
-                className={`px-5 py-3 rounded-2xl border text-xs font-mono font-bold tracking-wider transition-all duration-300 flex items-center space-x-2 ${
-                  isSelected
-                    ? 'bg-white/10 text-white border-cyan-400 shadow-lg shadow-cyan-500/20 scale-105'
-                    : 'bg-white/5 text-gray-400 hover:text-white border-white/10 hover:border-white/20'
-                }`}
-              >
-                <Icon className={`w-4 h-4 ${tab.color}`} />
-                <span>{tab.label}</span>
-              </button>
-            );
-          })}
+        {/* Avatar Selection Tabs & Visual Mode Toggle */}
+        <div className="flex flex-col sm:flex-row items-center justify-between gap-4 mb-12">
+          <div className="flex flex-wrap justify-center gap-3">
+            {[
+              { id: 'krishna', label: 'KRISHNA — STRATEGY', icon: Compass, color: 'text-cyan-400 border-cyan-500/40' },
+              { id: 'shiva', label: 'SHIVA — TRANSFORMATION', icon: Flame, color: 'text-blue-400 border-blue-500/40' },
+              { id: 'hanuman', label: 'HANUMAN — EXECUTION', icon: ShieldAlert, color: 'text-amber-400 border-amber-500/40' },
+            ].map((tab) => {
+              const isSelected = activeTab === tab.id;
+              const Icon = tab.icon;
+              return (
+                <button
+                  key={tab.id}
+                  onClick={() => setActiveTab(tab.id as 'krishna' | 'shiva' | 'hanuman')}
+                  className={`px-4 py-2.5 rounded-2xl border text-xs font-mono font-bold tracking-wider transition-all duration-300 flex items-center space-x-2 ${
+                    isSelected
+                      ? 'bg-white/10 text-white border-cyan-400 shadow-lg shadow-cyan-500/20 scale-105'
+                      : 'bg-white/5 text-gray-400 hover:text-white border-white/10 hover:border-white/20'
+                  }`}
+                >
+                  <Icon className={`w-4 h-4 ${tab.color}`} />
+                  <span>{tab.label}</span>
+                </button>
+              );
+            })}
+          </div>
+
+          {/* Mode Switcher: 3D Canvas vs Art Image */}
+          <div className="inline-flex rounded-xl bg-white/5 p-1 border border-white/10 text-xs font-mono">
+            <button
+              onClick={() => setVisualMode('3d')}
+              className={`px-3 py-1.5 rounded-lg flex items-center space-x-1.5 transition-all ${
+                visualMode === '3d'
+                  ? 'bg-cyan-500 text-black font-bold'
+                  : 'text-gray-400 hover:text-white'
+              }`}
+            >
+              <Box className="w-3.5 h-3.5" />
+              <span>3D WebGL</span>
+            </button>
+            <button
+              onClick={() => setVisualMode('art')}
+              className={`px-3 py-1.5 rounded-lg flex items-center space-x-1.5 transition-all ${
+                visualMode === 'art'
+                  ? 'bg-cyan-500 text-black font-bold'
+                  : 'text-gray-400 hover:text-white'
+              }`}
+            >
+              <ImageIcon className="w-3.5 h-3.5" />
+              <span>Real Artwork</span>
+            </button>
+          </div>
         </div>
 
         {/* Selected Avatar Showcase */}
         <motion.div
-          key={activeInspiration.id}
+          key={`${activeInspiration.id}-${visualMode}`}
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.5 }}
           className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center rounded-3xl bg-[#0a1024]/90 border border-cyan-500/30 p-8 backdrop-blur-2xl shadow-2xl shadow-cyan-950/40"
         >
-          {/* 3D Symbolic Visual Motif */}
+          {/* Visual Canvas or Real Artwork */}
           <div className="lg:col-span-6 h-[380px] rounded-2xl bg-black/60 border border-white/10 relative overflow-hidden flex items-center justify-center">
             <div className="absolute top-4 left-4 p-2 rounded-lg bg-black/70 border border-white/10 text-[10px] font-mono text-cyan-300 z-10 backdrop-blur-md">
-              SYMBOLIC MOTIF :: {activeInspiration.name}
+              MOTIF :: {activeInspiration.name} ({visualMode.toUpperCase()})
             </div>
 
-            <CanvasContainer fallbackType={activeInspiration.id}>
-              {render3DMotif(activeInspiration.id)}
-            </CanvasContainer>
+            {visualMode === '3d' ? (
+              <CanvasContainer fallbackType={activeInspiration.id}>
+                {render3DMotif(activeInspiration.id)}
+              </CanvasContainer>
+            ) : (
+              <div className="w-full h-full relative">
+                <img
+                  src={activeInspiration.artUrl}
+                  alt={activeInspiration.name}
+                  className="w-full h-full object-cover object-center animate-fade-in"
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent" />
+              </div>
+            )}
           </div>
 
           {/* Philosophy & Connection to Food QA */}

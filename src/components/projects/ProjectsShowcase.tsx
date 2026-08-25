@@ -75,15 +75,29 @@ const ProjectsShowcase: React.FC = () => {
                   </span>
                 </div>
 
-                {/* Project Image / Visual Placeholder */}
-                <div className="h-40 rounded-xl bg-gradient-to-br from-black/80 to-[#060b18] border border-white/10 mb-4 flex flex-col items-center justify-center p-4 text-center group-hover:border-cyan-500/40 transition-colors">
-                  <Code2 className="w-8 h-8 text-cyan-400/70 mb-2 group-hover:scale-110 transition-transform" />
-                  <span className="text-xs font-mono text-gray-300 font-semibold">{project.imagePlaceholderText}</span>
-                  {project.status === 'In Development' && (
-                    <span className="mt-2 text-[10px] font-mono text-amber-400 border border-amber-500/30 px-2 py-0.5 rounded bg-amber-500/10">
-                      PROJECT IN DEVELOPMENT
-                    </span>
+                {/* Real Project Image Showcase */}
+                <div className="h-44 rounded-xl overflow-hidden border border-white/10 mb-4 relative group/img bg-black/80">
+                  {project.imageUrl ? (
+                    <img
+                      src={project.imageUrl}
+                      alt={project.title}
+                      className="w-full h-full object-cover object-center group-hover/img:scale-110 transition-transform duration-500"
+                    />
+                  ) : (
+                    <div className="w-full h-full flex flex-col items-center justify-center p-4 text-center">
+                      <Code2 className="w-8 h-8 text-cyan-400/70 mb-2" />
+                      <span className="text-xs font-mono text-gray-300">{project.imagePlaceholderText}</span>
+                    </div>
                   )}
+                  <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-transparent to-transparent opacity-80 group-hover/img:opacity-50 transition-opacity" />
+                  <div className="absolute bottom-2 left-3 right-3 flex items-center justify-between text-[10px] font-mono text-cyan-300">
+                    <span className="truncate font-semibold">{project.imagePlaceholderText}</span>
+                    {project.status === 'In Development' && (
+                      <span className="shrink-0 text-amber-400 bg-amber-950/80 border border-amber-500/40 px-1.5 py-0.5 rounded">
+                        DEV
+                      </span>
+                    )}
+                  </div>
                 </div>
 
                 <h3 className="text-lg font-bold text-white font-heading group-hover:text-cyan-300 transition-colors">

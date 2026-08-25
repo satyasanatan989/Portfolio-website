@@ -71,7 +71,15 @@ const CertificationsWall: React.FC = () => {
                   <span className="px-2.5 py-0.5 rounded bg-emerald-500/10 border border-emerald-500/30 text-[10px] font-mono text-emerald-300 font-bold">
                     {cert.category}
                   </span>
-                  <Award className="w-4 h-4 text-emerald-400 opacity-60 group-hover:opacity-100 transition-opacity" />
+                  {cert.badgeUrl ? (
+                    <img
+                      src={cert.badgeUrl}
+                      alt={cert.title}
+                      className="w-8 h-8 object-contain rounded-lg border border-emerald-500/30 p-0.5 bg-black/40 group-hover:scale-110 transition-transform"
+                    />
+                  ) : (
+                    <Award className="w-4 h-4 text-emerald-400 opacity-60 group-hover:opacity-100 transition-opacity" />
+                  )}
                 </div>
 
                 <h3 className="text-sm font-bold text-white font-heading group-hover:text-emerald-300 transition-colors leading-snug">

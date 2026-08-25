@@ -19,6 +19,7 @@ export const personalProfile: PersonalProfile = {
   email: 'prabhashk7671@gmail.com',
   linkedIn: 'https://linkedin.com/in/prabhash7',
   resumePath: '/Prabhash-Kumar-Resume.pdf',
+  profileImageUrl: '/images/profile-portrait.png',
   positioningStatement: 'A modern Food Technology professional combining Food Safety + Quality Assurance + Auditing + Food Science + Data Analytics + AI + Web Development.',
   summary: [
     'B.Tech Food Technology graduate with hands-on industrial internship experience in QA/QC & Food Safety Compliance at Bikanervala Foods Pvt. Ltd., Hyderabad.',
@@ -36,6 +37,7 @@ export const experiences: ExperienceItem[] = [
     location: 'Hyderabad, India',
     period: 'January 2026 – May 2026',
     type: 'Industrial Internship',
+    imageUrl: '/images/bikanervala-plant.png',
     highlights: [
       'Monitored Critical Control Points (CCPs) across processing lines and maintained HACCP-compliant log sheets.',
       'Conducted daily GMP/GHP floor audits, identifying non-conformities and driving CAPA execution.',
@@ -105,127 +107,148 @@ export const certifications: CertificationItem[] = [
     title: 'HACCP (Hazard Analysis Critical Control Point)',
     issuer: 'Alison',
     category: 'Food Safety & Quality',
-    verificationStatus: 'Verified Certificate'
+    verificationStatus: 'Verified Certificate',
+    badgeUrl: '/images/certification-badge-haccp.png'
   },
   {
     title: 'ISO 22000 FSMS Implementation & Internal Auditor',
     issuer: 'Udemy',
     category: 'Food Safety & Quality',
-    verificationStatus: 'Verified Certificate'
+    verificationStatus: 'Verified Certificate',
+    badgeUrl: '/images/certification-badge-iso.png'
   },
   {
     title: '7 QC Tools',
     issuer: 'MSME PPDC Agra',
     category: 'Food Safety & Quality',
-    verificationStatus: 'Government Training Certificate'
+    verificationStatus: 'Government Training Certificate',
+    badgeUrl: '/images/certification-badge-haccp.png'
   },
   {
     title: 'Understanding Antimicrobial Resistance (AMR) in Food & Agriculture',
     issuer: 'FAO (Food and Agriculture Organization)',
     category: 'Food Safety & Quality',
-    verificationStatus: 'Official FAO Certificate'
+    verificationStatus: 'Official FAO Certificate',
+    badgeUrl: '/images/certification-badge-fssai.png'
   },
   {
     title: 'FSSAI Regulations for Food Labelling & Display',
     issuer: 'FSSAI',
     category: 'FSSAI & Packaging',
-    verificationStatus: 'Verified Certificate'
+    verificationStatus: 'Verified Certificate',
+    badgeUrl: '/images/certification-badge-fssai.png'
   },
   {
     title: 'FSSAI Guidelines for FBO Responsibilities',
     issuer: 'FSSAI',
     category: 'FSSAI & Packaging',
-    verificationStatus: 'Verified Certificate'
+    verificationStatus: 'Verified Certificate',
+    badgeUrl: '/images/certification-badge-fssai.png'
   },
   {
     title: 'Food Packaging and Techniques',
     issuer: 'Foodyaari',
     category: 'FSSAI & Packaging',
-    verificationStatus: 'Verified Certificate'
+    verificationStatus: 'Verified Certificate',
+    badgeUrl: '/images/certification-badge-fssai.png'
   },
   {
     title: 'Nestlé YEP FoodTech Program',
     issuer: 'Nestlé',
     category: 'Professional & Industry',
-    verificationStatus: 'Verified Industry Program'
+    verificationStatus: 'Verified Industry Program',
+    badgeUrl: '/images/certification-badge-iso.png'
   },
   {
     title: 'Food Product Development',
     issuer: 'Academic / Industry Training',
     category: 'Professional & Industry',
-    verificationStatus: 'Completed Training'
+    verificationStatus: 'Completed Training',
+    badgeUrl: '/images/certification-badge-haccp.png'
   },
   {
     title: 'Design of Experiments (DoE)',
     issuer: 'Academic / Industry Training',
     category: 'Professional & Industry',
-    verificationStatus: 'Completed Training'
+    verificationStatus: 'Completed Training',
+    badgeUrl: '/images/certification-badge-iso.png'
   },
   {
     title: 'Project Management',
     issuer: 'Industry Training',
     category: 'Professional & Industry',
-    verificationStatus: 'Completed Training'
+    verificationStatus: 'Completed Training',
+    badgeUrl: '/images/certification-badge-haccp.png'
   },
   {
     title: 'Consumer Understanding in Food Products',
     issuer: 'Industry Training',
     category: 'Professional & Industry',
-    verificationStatus: 'Completed Training'
+    verificationStatus: 'Completed Training',
+    badgeUrl: '/images/certification-badge-iso.png'
   },
   {
     title: 'Audit Foundations',
     issuer: 'EY (Ernst & Young)',
     category: 'Professional & Industry',
-    verificationStatus: 'Verified Certificate'
+    verificationStatus: 'Verified Certificate',
+    badgeUrl: '/images/certification-badge-iso.png'
   },
   {
     title: 'Data Analytics & Visualization Job Simulation',
     issuer: 'Accenture',
     category: 'Data Analytics',
-    verificationStatus: 'Verified Certificate'
+    verificationStatus: 'Verified Certificate',
+    badgeUrl: '/images/certification-badge-fssai.png'
   },
   {
     title: 'Data Visualisation: Empowering Business with Insights',
     issuer: 'Tata',
     category: 'Data Analytics',
-    verificationStatus: 'Verified Certificate'
+    verificationStatus: 'Verified Certificate',
+    badgeUrl: '/images/certification-badge-fssai.png'
   },
   {
     title: 'AI Fluency & Claude 101',
     issuer: 'Anthropic',
     category: 'AI & Productivity',
-    verificationStatus: 'Verified Certification'
+    verificationStatus: 'Verified Certification',
+    badgeUrl: '/images/certification-badge-iso.png'
   },
   {
     title: 'Introduction to AI & Productivity with AI Tools',
     issuer: 'Google',
     category: 'AI & Productivity',
-    verificationStatus: 'Verified Certificate'
+    verificationStatus: 'Verified Certificate',
+    badgeUrl: '/images/certification-badge-fssai.png'
   },
   {
     title: 'AI Agents Fundamentals',
     issuer: 'Hugging Face',
     category: 'AI & Productivity',
-    verificationStatus: 'Verified Course'
+    verificationStatus: 'Verified Course',
+    badgeUrl: '/images/certification-badge-haccp.png'
   },
   {
     title: 'AI Workplace Proficiency',
     issuer: 'Superhuman AI',
     category: 'AI & Productivity',
-    verificationStatus: 'Verified Certificate'
+    verificationStatus: 'Verified Certificate',
+    badgeUrl: '/images/certification-badge-iso.png'
   },
   {
     title: 'Def-Space Summer Internship',
     issuer: 'BSERC',
     category: 'Professional & Industry',
-    verificationStatus: 'Internship Certification'
+    verificationStatus: 'Internship Certification',
+    badgeUrl: '/images/certification-badge-haccp.png'
   },
   {
     title: 'AI Accelerate Boot Camp',
     issuer: 'BSERC',
     category: 'AI & Productivity',
-    verificationStatus: 'Bootcamp Certificate'
+    verificationStatus: 'Bootcamp Certificate',
+    badgeUrl: '/images/certification-badge-fssai.png'
   }
 ];
 
@@ -365,7 +388,8 @@ export const projects: ProjectItem[] = [
     description: 'Interactive digital command platform concept designed for real-time CCP tracking, GMP checklist verification, and automated CAPA generation.',
     technologies: ['React', 'TypeScript', 'HACCP Framework', 'Data Visualization'],
     status: 'Completed',
-    imagePlaceholderText: 'CCP Monitoring Dashboard UI'
+    imagePlaceholderText: 'CCP Monitoring Dashboard UI',
+    imageUrl: '/images/project-haccp.png'
   },
   {
     id: 'qc-tools-analytics-engine',
@@ -374,7 +398,8 @@ export const projects: ProjectItem[] = [
     description: 'Interactive quality control analytics portal for industrial QA teams to generate instant Pareto charts, Control charts, and Fishbone diagrams from shop floor logs.',
     technologies: ['MS Excel', 'Data Storytelling', '7 QC Tools', 'Vite'],
     status: 'Completed',
-    imagePlaceholderText: '7 QC Tools Analytics Engine'
+    imagePlaceholderText: '7 QC Tools Analytics Engine',
+    imageUrl: '/images/project-qc-tools.png'
   },
   {
     id: 'ai-qa-docs-workflow',
@@ -383,7 +408,8 @@ export const projects: ProjectItem[] = [
     description: 'Workflow prototype exploring how LLM prompt architectures can streamline ISO 22000 & FSSC 22000 SOP drafting, audit checklists, and non-conformity report generation.',
     technologies: ['AI Tools', 'Claude 101', 'Prompt Architecture', 'FSMS'],
     status: 'Completed',
-    imagePlaceholderText: 'AI FSMS Documentation Engine'
+    imagePlaceholderText: 'AI FSMS Documentation Engine',
+    imageUrl: '/images/project-ai-fsms.png'
   },
   {
     id: 'milk-quality-analyzer-model',
@@ -392,7 +418,8 @@ export const projects: ProjectItem[] = [
     description: 'Comparative study and digital data interface capturing fat, SNF, and adulteration parameters using Optek-17, Gerber, and NDDB test kits.',
     technologies: ['Milk Analysis', 'Optek-17', 'NDDB LK1000', 'Data Cleaning'],
     status: 'Completed',
-    imagePlaceholderText: 'Milk Quality Testing Interface'
+    imagePlaceholderText: 'Milk Quality Testing Interface',
+    imageUrl: '/images/project-milk-lab.png'
   },
   {
     id: 'future-microbial-predictive-ai',
@@ -401,7 +428,8 @@ export const projects: ProjectItem[] = [
     description: 'Upcoming research project investigating kinetic modeling and machine learning algorithms for shelf-life prediction under dynamic temperature stress.',
     technologies: ['Predictive AI', 'Shelf-Life Testing', 'Food Microbiology'],
     status: 'In Development',
-    imagePlaceholderText: 'Project In Development'
+    imagePlaceholderText: 'Project In Development',
+    imageUrl: '/images/project-predictive-ai.png'
   }
 ];
 
@@ -420,6 +448,7 @@ export const inspirations: InspirationItem[] = [
       'Strategic system design for zero-defect food operations'
     ],
     visualMotif: 'Deep Blue Atmosphere, Subtle Golden Radiance & Peacock Feather Geometry',
+    artUrl: '/images/krishna-art.png',
     colors: {
       primary: '#00F0FF',
       secondary: '#FFD700',
@@ -440,6 +469,7 @@ export const inspirations: InspirationItem[] = [
       'Unwavering discipline in food hygiene and equipment sanitation'
     ],
     visualMotif: 'Dark Cosmic Atmosphere, Electric Blue Energy & Trident Geometry',
+    artUrl: '/images/shiva-art.png',
     colors: {
       primary: '#3B82F6',
       secondary: '#00F0FF',
@@ -460,6 +490,7 @@ export const inspirations: InspirationItem[] = [
       'Devotion to protecting consumer health and food safety'
     ],
     visualMotif: 'Warm Golden Atmosphere, Sunrise Light & Gada Geometry',
+    artUrl: '/images/hanuman-art.png',
     colors: {
       primary: '#F59E0B',
       secondary: '#FFD700',

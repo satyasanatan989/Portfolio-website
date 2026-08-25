@@ -12,6 +12,7 @@ export interface ExperienceItem {
   location: string;
   period: string;
   type: string;
+  imageUrl?: string;
   highlights: string[];
   responsibilities: {
     category: string;
@@ -35,6 +36,7 @@ export interface CertificationItem {
   issuer: string;
   category: 'Food Safety & Quality' | 'FSSAI & Packaging' | 'AI & Productivity' | 'Data Analytics' | 'Professional & Industry';
   verificationStatus: string;
+  badgeUrl?: string;
 }
 
 export interface QCTool {
@@ -54,6 +56,7 @@ export interface ProjectItem {
   technologies: string[];
   status: 'Completed' | 'In Development' | 'Research Prototype';
   imagePlaceholderText: string;
+  imageUrl?: string;
 }
 
 export interface InspirationItem {
@@ -65,6 +68,7 @@ export interface InspirationItem {
   principle: string;
   connectionToQA: string[];
   visualMotif: string;
+  artUrl?: string;
   colors: {
     primary: string;
     secondary: string;
@@ -89,6 +93,7 @@ export interface PersonalProfile {
   email: string;
   linkedIn: string;
   resumePath: string;
+  profileImageUrl?: string;
   positioningStatement: string;
   summary: string[];
 }

@@ -33,12 +33,21 @@ const AboutSection: React.FC = () => {
             transition={{ duration: 0.6 }}
             className="lg:col-span-4 rounded-2xl bg-gradient-to-b from-[#0a1024] to-[#060b18] border border-cyan-500/30 p-6 space-y-6 relative overflow-hidden"
           >
-            <div className="w-16 h-16 rounded-2xl bg-gradient-to-tr from-cyan-500 to-blue-600 flex items-center justify-center text-black font-extrabold text-2xl font-heading shadow-lg shadow-cyan-500/20">
-              PK
+            {/* Profile Photo Avatar */}
+            <div className="relative group mb-4">
+              <div className="w-24 h-24 rounded-2xl overflow-hidden border-2 border-cyan-400/50 shadow-xl shadow-cyan-500/20 relative z-10">
+                <img
+                  src={personalProfile.profileImageUrl || '/images/profile-portrait.png'}
+                  alt={personalProfile.name}
+                  className="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-300"
+                />
+              </div>
+              <div className="absolute -inset-1 rounded-2xl bg-gradient-to-r from-cyan-500 to-blue-500 blur opacity-40 group-hover:opacity-75 transition-opacity" />
             </div>
 
             <div>
               <h3 className="text-xl font-bold text-white font-heading">{personalProfile.name}</h3>
+              <p className="text-xs font-mono text-cyan-300 mt-1 font-semibold">B.Tech Food Technology × QA Executive</p>
               <p className="text-xs font-mono text-gray-400 mt-1">{personalProfile.headline}</p>
             </div>
 
