@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import LoadingScreen from './components/common/LoadingScreen';
 import CustomCursor from './components/common/CustomCursor';
 import Navbar from './components/common/Navbar';
+import FoodTechBackground3D from './components/3d/FoodTechBackground3D';
 import HeroSection from './components/hero/HeroSection';
 import AboutSection from './components/about/AboutSection';
 import ExperienceTimeline from './components/experience/ExperienceTimeline';
@@ -26,6 +27,9 @@ const App: React.FC = () => {
     <div className="min-h-screen bg-[#040711] text-gray-100 relative selection:bg-cyan-500 selection:text-black">
       {/* Custom Glowing Cursor (Desktop Only) */}
       <CustomCursor />
+
+      {/* Ambient 3D Food Tech Molecular Background Canvas */}
+      <FoodTechBackground3D />
 
       {/* Cinematic Loading Screen */}
       {isLoading ? (
